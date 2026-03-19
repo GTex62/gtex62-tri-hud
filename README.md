@@ -141,11 +141,12 @@ Note: The script does not install commercial fonts (Eurostile LT Std Ext Two, Eu
 
 ## Quick Start
 
-The normal launch path is `scripts/start-conky.sh`, which sources the suite environment, picks a wallpaper, and starts the main chassis widget. For manual runs, launch the chassis and doctor panel directly.
+The normal interactive launch path is `scripts/launch-tri-hud.sh`, which prompts for light/dark mode and palette, then hands off to `scripts/start-conky.sh` for wallpaper selection and widget startup. For manual runs, launch the chassis and doctor panel directly.
 
 - Copy the `config/*.example` files to their non-`.example` names as needed (`config/owm.env`, `config/owm.vars`, `config/pfsense.env`, `config/pfsense.vars`, `config/ap_ipmap.csv`, `config/events_extra.txt`) and set the values inside.
 - Set `CONKY_SUITE_DIR` and `CONKY_CACHE_DIR` in `scripts/conky-env.sh` if your install path or cache location differs from the defaults.
-- Launch the main suite with `bash "$CONKY_SUITE_DIR/scripts/start-conky.sh"`.
+- Launch the main suite with `bash "$CONKY_SUITE_DIR/scripts/launch-tri-hud.sh"`.
+- Lower-level launcher: `bash "$CONKY_SUITE_DIR/scripts/start-conky.sh"` skips the mode/palette prompt and uses the defaults from `theme.lua` unless you set launcher override environment variables first.
 - Optional: launch the standalone doctor panel with `conky -c "$CONKY_SUITE_DIR/widgets/doctor.conky.conf"`.
 - Main configs live in `widgets/`; shared palette/fonts live in `lua/lib/theme-core.lua` and are referenced by `theme.lua`.
 
@@ -206,7 +207,8 @@ Start here:
 - **Global look (fonts/colors/alpha)**: edit `theme.lua` (and `lua/lib/theme-core.lua` for shared palette/fonts)
 - **Tone palette selection**: set `active_palette` in `theme.lua`; available named tone sets live in `lua/lib/theme-core.lua` → `tone_palettes`. Current groups: core (`graphite`, `tactical`, `amber`), color-led (`arctic`, `emerald`, `violet_steel`, `ember`, `forest`, `plasma`, `cobalt`, `teal_brass`, `royal`), military (`gunmetal_olive`, `khaki_signal`, `ranger`, `bunker`, `field_tan`), industrial (`rustworks`, `oxidized`, `foundry`, `hazard`, `refinery`), nocturne (`midnight`, `indigo_gold`, `moonlit`, `dusk_plum`, `nightwatch`), terminal (`phosphor`, `amber_crt`, `ice_terminal`, `scanline_red`, `cobalt_term`), botanical (`sage`, `moss`, `eucalyptus`, `cedar`, `fern`), earth-tone (`brown`, `sand`, `clay`, `olive`, `warm_gray`), neutral (`slate`, `stone`, `ash`, `fog`, `taupe`, `steel`, `cement`, `smoke`, `ink`), and imported references (`cb_black_white`, `cb_black_grey`, `cb_black_gold`).
 - **Tone mode selection**: set `active_mode` in `theme.lua`; available modes live in `lua/lib/theme-core.lua` → `tone_modes` (`dark`, `light`). `ink` is intended for `light`.
-- **Launcher overrides**: `CONKY_TRI_HUD_PALETTE` and `CONKY_TRI_HUD_MODE` override the theme defaults when launching the suite.
+- **Launcher helper**: `scripts/launch-tri-hud.sh` prompts for mode and palette at startup, then exports the selected values for the session.
+- **Launcher overrides**: `CONKY_TRI_HUD_PALETTE` and `CONKY_TRI_HUD_MODE` override the theme defaults when launching the suite; `scripts/launch-tri-hud.sh` uses those same variables under the hood.
 - **Monitor targeting**: set `monitor_head` in `theme.lua` (`0` = primary, `1` = secondary) to drive `xinerama_head` for all widgets
 - **Widget toggles and data-source settings**: edit `theme.lua` sections such as `weather`, `station_model`, `network`, `system`, `nexus_array`, and `doctor`
 - **Environment paths + optional devices**: edit `scripts/conky-env.sh`
