@@ -1,0 +1,25 @@
+# Local machine config and secrets
+/config/owm.env
+/config/owm.vars
+/config/pfsense.env
+/config/pfsense.vars
+/config/ap_ipmap.csv
+/config/lyrics.vars
+/config/events_extra.txt
+
+# Generated files
+__pycache__/
+*.pyc
+
+# Editor and backup debris
+/.vscode/
+*~
+*.swp
+*.tmp
+*.bak
+*.bak2
+.DS_Store
+**/.comments/
+
+# Local scratch space
+/bak/
