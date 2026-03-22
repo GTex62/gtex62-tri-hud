@@ -1,5 +1,46 @@
 local M = {}
 
+local mounted_paths = {}
+local mounted_paths_checked_at = 0
+local MOUNT_CACHE_TTL = 5
+
+local function unescape_mount_path(path)
+  return (path or "")
+    :gsub("\\040", " ")
+    :gsub("\\011", "\t")
+    :gsub("\\012", "\n")
+    :gsub("\\134", "\\")
+end
+
+local function refresh_mounted_paths()
+  local now = os.time()
+  if mounted_paths_checked_at ~= 0 and (now - mounted_paths_checked_at) < MOUNT_CACHE_TTL then
+    return mounted_paths
+  end
+
+  mounted_paths_checked_at = now
+  mounted_paths = {}
+
+  local f = io.open("/proc/mounts", "r")
+  if not f then return mounted_paths end
+
+  for line in f:lines() do
+    local _, mount_path = line:match("^(%S+)%s+(%S+)")
+    if mount_path and mount_path ~= "" then
+      mounted_paths[unescape_mount_path(mount_path)] = true
+    end
+  end
+
+  f:close()
+  return mounted_paths
+end
+
+local function is_mounted_path(path)
+  if path == "/" then return true end
+  if path == nil or path == "" then return false end
+  return refresh_mounted_paths()[path] == true
+end
+
 function M.draw(ctx)
   local cr = ctx.cr
   local t = ctx.theme
@@ -171,6 +212,9 @@ function M.draw(ctx)
           return to_num(trim(cparse("${swapperc}")))
         end
         if path == "" then return 0 end
+        if kind == "mount" and not is_mounted_path(path) then
+          return 0
+        end
         return to_num(trim(cparse("${fs_used_perc " .. path .. "}")))
       end
 

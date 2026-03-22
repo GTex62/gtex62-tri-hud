@@ -638,7 +638,7 @@ theme.system = {
       min_pct = 0,
       max_pct = 100,
       labels = { "/R", "S", "N", "E", "WD" },
-      types = { "fs", "swap", "fs", "fs", "fs" },
+      types = { "fs", "swap", "mount", "fs", "mount" },
       paths = {
         "/",
         "swap",

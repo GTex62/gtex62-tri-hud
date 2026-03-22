@@ -361,9 +361,10 @@ Automatic updates: `widgets/tri-hud.conky.conf` runs the generator on an interva
 - Theme knobs live in `theme.lua` under `system.meters.containment` (label box, bar sizes, gaps, colors).
 - The meter group is anchored to the right of the top SYSTEM connector; adjust `anchor_gap` and `offset_*` for placement.
 - Labels default to `/R`, `S`, `N`, `E`, `WD`.
-- Data sources use `${fs_used_perc}` for each `paths` entry; set `types` to `"swap"` (or set the path to `"swap"`) to use `${swapperc}`.
+- Data sources use `${fs_used_perc}` for `types = "fs"` entries; set `types` to `"swap"` (or set the path to `"swap"`) to use `${swapperc}`.
+- Set `types` to `"mount"` for optional mountpoints. Those entries return `0` until the exact mount path is present, which avoids repeated Conky `statfs` errors during startup.
 - Percent normalization uses `min_pct` → `max_pct` (default 0–100, bottom=0% and top=100%).
-- Default paths are `/`, `swap`, `/mnt/NAS_Data`, `/boot/efi`, and `$WD_BLACK_PATH` (fallback `/mnt/WD_Black`).
+- Default paths are `/`, `swap`, `/mnt/NAS_Data`, `/boot/efi`, and `$WD_BLACK_PATH` (fallback `/mnt/WD_Black`); the NAS and WD entries default to `types = "mount"`.
 - The GPU meter group is configured under `system.meters.gpu` and sits to the right of CONTAINMENT via `gap_from_containment`.
 - The GPU title pulls from `nvidia-smi --query-gpu=name` (uses a short uppercase parse); it falls back to `system.meters.gpu.label_text` if NVIDIA isn’t present.
 - GPU% uses `nvidia-smi --query-gpu=utilization.gpu`; VRM% uses `nvidia-smi --query-gpu=memory.used,memory.total`.
