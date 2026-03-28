@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-#/home/gtex62/.config/conky/gtex62-tri-hud/scripts/speedtest_snapshot.sh run
+# /home/gtex62/.config/conky/gtex62-tri-hud/scripts/speedtest_snapshot.sh run
 
 CMD="${1:-read}"
 BASELINE_DOWN="${2:-500}"
