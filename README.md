@@ -1,5 +1,11 @@
 # gtex62-tri-hud
 
+> **⚠️ Retired — no longer maintained.**
+> This suite has been superseded by [`gtex62-tri-hud-e`](https://github.com/GTex62/gtex62-tri-hud-e),
+> the core-native rebuild running on [`gtex62-core`](https://github.com/GTex62/gtex62-core). This repository
+> stays up as-is — clone or download it freely — but it will receive no further commits, fixes, or releases.
+> New installs should start with `gtex62-tri-hud-e` instead.
+
 Conky suite focused on a full-width tactical chassis with top-row status rails, left/right telemetry meters, weather and aviation data, and a standalone diagnostics panel.
 
 ## Table of Contents
